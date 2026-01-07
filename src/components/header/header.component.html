@@ -1,0 +1,14 @@
+<nav class="fixed w-full z-50 glass-effect py-4 px-6 flex justify-between items-center shadow-sm">
+    <a [routerLink]="['/']" class="flex items-center gap-3">
+        <div class="w-10 h-10 flex items-center justify-center">
+            <img ngSrc="https://i.ibb.co/C9SpxG6/azhky-dhikr-logo-new.png" alt="شعار أذكى ذكر" width="40" height="40" class="h-full w-full object-contain">
+        </div>
+        <span class="text-xl font-bold text-emerald-900">أذكى ذكر</span>
+    </a>
+    <div class="hidden md:flex gap-8 font-medium text-emerald-800">
+        <a href="/#features" class="hover:text-emerald-600">المميزات</a>
+        <a href="/#donate" class="hover:text-emerald-600">دعم المشروع</a>
+        <a [routerLink]="['/privacy']" class="hover:text-emerald-600">الخصوصية</a>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=com.ehabgm.azhky_dhikr" target="_blank" class="bg-emerald-800 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-emerald-700 transition">تحميل الآن</a>
+</nav>
