@@ -1,16 +1,12 @@
-import { Component, ChangeDetectionStrategy, AfterViewInit } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
-
-declare var lucide: any;
+import { NgOptimizedImage } from '@angular/common';
 
 @Component({
   selector: 'app-footer',
   templateUrl: './footer.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink]
+  imports: [RouterLink, NgOptimizedImage]
 })
-export class FooterComponent implements AfterViewInit {
-  ngAfterViewInit() {
-    lucide.createIcons();
-  }
+export class FooterComponent {
 }

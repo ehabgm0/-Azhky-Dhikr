@@ -22,9 +22,11 @@
                     <div class="flex h-full transition-transform duration-700 ease-in-out" 
                          [style.transform]="'translateX(-' + currentScreenshotIndex() * 100 + '%)'">
                         @for (screenshot of screenshots; track screenshot) {
-                            <img [src]="screenshot" 
+                            <img [ngSrc]="screenshot" 
                                  [alt]="'لقطة شاشة لتطبيق أذكى ذكر ' + ($index + 1)" 
-                                 class="w-full h-full object-cover flex-shrink-0">
+                                 class="w-full h-full object-cover flex-shrink-0"
+                                 width="320"
+                                 height="640">
                         }
                     </div>
                 </div>

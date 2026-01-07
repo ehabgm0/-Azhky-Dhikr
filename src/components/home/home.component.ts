@@ -1,6 +1,5 @@
-import { Component, ChangeDetectionStrategy, signal, AfterViewInit, OnInit, OnDestroy } from '@angular/core';
-
-declare var lucide: any;
+import { Component, ChangeDetectionStrategy, signal, OnInit, OnDestroy } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
 
 type DonationStep = 'initial' | 'methodSelection' | 'showNumber';
 
@@ -8,8 +7,9 @@ type DonationStep = 'initial' | 'methodSelection' | 'showNumber';
   selector: 'app-home',
   templateUrl: './home.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgOptimizedImage]
 })
-export class HomeComponent implements AfterViewInit, OnInit, OnDestroy {
+export class HomeComponent implements OnInit, OnDestroy {
   donationStep = signal<DonationStep>('initial');
   paymentMethod = signal<string>('');
   copyButtonText = signal<string>('نسخ الرقم');
@@ -31,10 +31,6 @@ export class HomeComponent implements AfterViewInit, OnInit, OnDestroy {
     if (this.intervalId) {
       clearInterval(this.intervalId);
     }
-  }
-
-  ngAfterViewInit() {
-    lucide.createIcons();
   }
 
   confirmIntention(): void {
