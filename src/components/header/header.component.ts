@@ -1,6 +1,5 @@
 import { Component, ChangeDetectionStrategy, AfterViewInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NgOptimizedImage } from '@angular/common';
 
 declare var lucide: any;
 
@@ -8,7 +7,7 @@ declare var lucide: any;
   selector: 'app-header',
   templateUrl: './header.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NgOptimizedImage]
+  imports: [RouterLink]
 })
 export class HeaderComponent implements AfterViewInit {
   ngAfterViewInit() {

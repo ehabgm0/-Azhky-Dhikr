@@ -1,5 +1,4 @@
 import { Component, ChangeDetectionStrategy, signal, AfterViewInit, OnInit, OnDestroy } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
 
 declare var lucide: any;
 
@@ -9,7 +8,6 @@ type DonationStep = 'initial' | 'methodSelection' | 'showNumber';
   selector: 'app-home',
   templateUrl: './home.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgOptimizedImage]
 })
 export class HomeComponent implements AfterViewInit, OnInit, OnDestroy {
   donationStep = signal<DonationStep>('initial');
@@ -63,34 +61,22 @@ export class HomeComponent implements AfterViewInit, OnInit, OnDestroy {
       }, 2000);
     }).catch(err => {
       console.error('Failed to copy: ', err);
+      // Fallback for older browsers can be added here if needed
     });
   }
 
   selectScreenshot(index: number): void {
     this.currentScreenshotIndex.set(index);
-    this.resetSliderInterval();
-  }
-
-  previousScreenshot(): void {
-    this.currentScreenshotIndex.update(prev => (prev - 1 + this.screenshots.length) % this.screenshots.length);
-    this.resetSliderInterval();
-  }
-
-  nextScreenshot(): void {
-    this.currentScreenshotIndex.update(prev => (prev + 1) % this.screenshots.length);
-    this.resetSliderInterval();
+    // Reset interval on manual selection
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+    }
+    this.startSliderInterval();
   }
 
   private startSliderInterval(): void {
     this.intervalId = window.setInterval(() => {
       this.currentScreenshotIndex.update(prev => (prev + 1) % this.screenshots.length);
     }, 3000);
-  }
-
-  private resetSliderInterval(): void {
-    if (this.intervalId) {
-      clearInterval(this.intervalId);
-    }
-    this.startSliderInterval();
   }
 }
